@@ -1,0 +1,6 @@
+{
+  "appId": "com.kerja.pencatatwaktu",
+  "appName": "Catat Waktu",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
