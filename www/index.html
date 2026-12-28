@@ -424,6 +424,16 @@
       transform: translateX(-50%) translateY(0);
     }
 
+
+    /* AI Assistant panel */
+    .ai-panel { margin-top: 22px; }
+    .ai-panel h2 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 12px; }
+    .ai-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .ai-field { width: 100%; padding: 11px 12px; margin: 6px 0 10px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); font: inherit; font-size: 13px; }
+    .ai-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .ai-answer { white-space: pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.5; margin-top:12px; color:var(--text); }
+    .ai-help { color:var(--text-muted); font-size:11px; line-height:1.4; margin:2px 0 8px; }
+
   </style>
 </head>
 <body class="theme-minimal">
@@ -469,6 +479,46 @@
       <div id="historyList" class="history-list"></div>
     </section>
   </div>
+
+
+  <!-- AI Assistant -->
+  <section class="ai-panel">
+    <h2>AI Assistant</h2>
+    <div class="ai-card">
+      <label class="field-label" for="aiProvider">Provider AI</label>
+      <select id="aiProvider" class="ai-field">
+        <option value="gemini">Gemini</option>
+        <option value="custom">Inferway</option>
+        <option value="openai">OpenAI</option>
+      </select>
+      <label class="field-label" for="aiApiKey">API Key</label>
+      <input id="aiApiKey" class="ai-field" type="password" autocomplete="off" placeholder="Masukkan API Key" />
+      <div id="geminiSettings">
+        <label class="field-label" for="geminiModel">Model Gemini</label>
+        <input id="geminiModel" class="ai-field" value="gemini-2.0-flash" />
+      </div>
+      <div id="customSettings">
+        <label class="field-label" for="inferwayUrl">Endpoint URL Inferway</label>
+        <input id="inferwayUrl" class="ai-field" type="url" value="https://api.inferway.ai/v1/chat/completions" />
+        <label class="field-label" for="inferwayModel">Nama Model Inferway</label>
+        <input id="inferwayModel" class="ai-field" placeholder="Contoh: provider/model-name" />
+      </div>
+      <div id="openaiSettings">
+        <p class="ai-help">Endpoint OpenAI: https://api.openai.com/v1/chat/completions</p>
+        <label class="field-label" for="openaiModel">Nama Model OpenAI</label>
+        <input id="openaiModel" class="ai-field" value="gpt-4o-mini" />
+      </div>
+      <p class="ai-help">API Key dan pengaturan disimpan hanya di localStorage perangkat ini. Jangan bagikan API Key.</p>
+      <label class="field-label" for="aiPrompt">Pesan untuk AI</label>
+      <textarea id="aiPrompt" class="ai-field" rows="3" placeholder="Tulis pertanyaan..."></textarea>
+      <div class="ai-actions">
+        <button class="btn-small btn-sub" type="button" onclick="saveAISettings()">Simpan Pengaturan</button>
+        <button class="btn-small btn-sub" type="button" onclick="askAI()">Kirim ke AI</button>
+      </div>
+      <div id="aiStatus" class="ai-help" role="status"></div>
+      <div id="aiAnswer" class="ai-answer" aria-live="polite"></div>
+    </div>
+  </section>
 
   <!-- Modal Catat Aktivitas -->
   <div id="inputModal" class="modal-backdrop">
@@ -721,6 +771,93 @@
       closeExportModal();
       copyTextFallback(text, 'Teks laporan disalin ke clipboard');
     }
+
+
+    const AI_KEYS = {
+      provider: 'catat_waktu_ai_provider_v1',
+      apiKey: 'catat_waktu_ai_key_v1',
+      geminiModel: 'catat_waktu_gemini_model_v1',
+      inferwayUrl: 'catat_waktu_ai_url_v1',
+      inferwayModel: 'catat_waktu_ai_model_v1',
+      openaiModel: 'catat_waktu_openai_model_v1'
+    };
+    function saveAISettings() {
+      const values = {
+        provider: document.getElementById('aiProvider').value,
+        apiKey: document.getElementById('aiApiKey').value,
+        geminiModel: document.getElementById('geminiModel').value.trim() || 'gemini-2.0-flash',
+        inferwayUrl: document.getElementById('inferwayUrl').value.trim() || 'https://api.inferway.ai/v1/chat/completions',
+        inferwayModel: document.getElementById('inferwayModel').value.trim(),
+        openaiModel: document.getElementById('openaiModel').value.trim() || 'gpt-4o-mini'
+      };
+      Object.keys(values).forEach(k => safeSet(AI_KEYS[k], values[k]));
+      updateAIProviderFields();
+      showToast('Pengaturan AI disimpan di perangkat');
+    }
+    function loadAISettings() {
+      const provider = safeGet(AI_KEYS.provider, 'gemini');
+      document.getElementById('aiProvider').value = ['gemini','custom','openai'].includes(provider) ? provider : 'gemini';
+      document.getElementById('aiApiKey').value = safeGet(AI_KEYS.apiKey, '');
+      document.getElementById('geminiModel').value = safeGet(AI_KEYS.geminiModel, 'gemini-2.0-flash');
+      document.getElementById('inferwayUrl').value = safeGet(AI_KEYS.inferwayUrl, 'https://api.inferway.ai/v1/chat/completions');
+      document.getElementById('inferwayModel').value = safeGet(AI_KEYS.inferwayModel, '');
+      document.getElementById('openaiModel').value = safeGet(AI_KEYS.openaiModel, 'gpt-4o-mini');
+      updateAIProviderFields();
+    }
+    function updateAIProviderFields() {
+      const p = document.getElementById('aiProvider').value;
+      document.getElementById('geminiSettings').style.display = p === 'gemini' ? 'block' : 'none';
+      document.getElementById('customSettings').style.display = p === 'custom' ? 'block' : 'none';
+      document.getElementById('openaiSettings').style.display = p === 'openai' ? 'block' : 'none';
+    }
+    async function askAI() {
+      const provider = document.getElementById('aiProvider').value;
+      const apiKey = document.getElementById('aiApiKey').value.trim();
+      const prompt = document.getElementById('aiPrompt').value.trim();
+      const status = document.getElementById('aiStatus');
+      const answer = document.getElementById('aiAnswer');
+      if (!apiKey) { status.textContent = 'Masukkan API Key terlebih dahulu.'; return; }
+      if (!prompt) { status.textContent = 'Tulis pesan terlebih dahulu.'; return; }
+      status.textContent = 'Menghubungi AI...';
+      answer.textContent = '';
+      try {
+        let response, data, output;
+        if (provider === 'gemini') {
+          const model = document.getElementById('geminiModel').value.trim() || 'gemini-2.0-flash';
+          const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+          response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+          data = await response.json();
+          output = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts ? data.candidates[0].content.parts.map(x => x.text || '').join('') : '';
+        } else {
+          const endpoint = provider === 'custom' ? (document.getElementById('inferwayUrl').value.trim() || 'https://api.inferway.ai/v1/chat/completions') : 'https://api.openai.com/v1/chat/completions';
+          const model = provider === 'custom' ? document.getElementById('inferwayModel').value.trim() : (document.getElementById('openaiModel').value.trim() || 'gpt-4o-mini');
+          if (!model) throw new Error('Isi nama model terlebih dahulu.');
+          response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer ' + apiKey}, body:JSON.stringify({model, messages:[{role:'user',content:prompt}]})});
+          data = await response.json();
+          output = data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '';
+        }
+        if (!response.ok) throw new Error((data && data.error && (data.error.message || data.error)) || ('HTTP ' + response.status));
+        if (!output) throw new Error('Respons AI kosong atau format respons tidak dikenali.');
+        answer.textContent = output;
+        status.textContent = 'Selesai.';
+        saveAISettingsSilently();
+      } catch (err) {
+        status.textContent = 'Gagal: ' + (err && err.message ? err.message : String(err));
+      }
+    }
+    function saveAISettingsSilently() {
+      const values = {
+        provider: document.getElementById('aiProvider').value,
+        apiKey: document.getElementById('aiApiKey').value,
+        geminiModel: document.getElementById('geminiModel').value.trim() || 'gemini-2.0-flash',
+        inferwayUrl: document.getElementById('inferwayUrl').value.trim() || 'https://api.inferway.ai/v1/chat/completions',
+        inferwayModel: document.getElementById('inferwayModel').value.trim(),
+        openaiModel: document.getElementById('openaiModel').value.trim() || 'gpt-4o-mini'
+      };
+      Object.keys(values).forEach(k => safeSet(AI_KEYS[k], values[k]));
+    }
+    document.addEventListener('DOMContentLoaded', loadAISettings);
+    document.getElementById('aiProvider').addEventListener('change', updateAIProviderFields);
 
     loadEntries();
     initTheme();
