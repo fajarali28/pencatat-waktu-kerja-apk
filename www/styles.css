@@ -86,3 +86,9 @@ textarea{resize:vertical}
 button{border:0}
 button:disabled{opacity:.5;cursor:not-allowed}
 @media (max-width:360px){.w-48{width:10.5rem}.h-48{height:10.5rem}.text-4xl{font-size:2rem}}
+
+/* Utility tokens used by the modal and theme selector */
+.border-zinc-900{border-color:#18181b}
+.bg-black\/60{background:rgba(0,0,0,.6)}
+.p-3\.5{padding:.875rem}
+.p-6{padding:1.5rem}
