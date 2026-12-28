@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Pencatat Waktu Kerja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { transition: background-color .3s ease, color .3s ease; }
+    .pulse-btn:active { transform: scale(.95); }
+    body.theme-minimal { background:#f8fafc; color:#0f172a; }
+    body.theme-minimal .card { background:#fff; border:1px solid #e2e8f0; }
+    body.theme-minimal .btn-main { background:#4f46e5; color:#fff; box-shadow:0 12px 30px rgba(79,70,229,.35); }
+    body.theme-minimal .btn-sub { background:#eef2ff; color:#4338ca; }
+    body.theme-neon { background:#09090b; color:#f4f4f5; }
+    body.theme-neon .card { background:#18181b; border:1px solid #27272a; }
+    body.theme-neon .btn-main { background:#06b6d4; color:#09090b; box-shadow:0 0 35px rgba(6,182,212,.5); }
+    body.theme-neon .btn-sub { background:#27272a; color:#22d3ee; }
+    body.theme-warm { background:#fffbeb; color:#451a03; }
+    body.theme-warm .card { background:#fff; border:1px solid #fde68a; }
+    body.theme-warm .btn-main { background:#ea580c; color:#fff; box-shadow:0 12px 30px rgba(234,88,12,.35); }
+    body.theme-warm .btn-sub { background:#ffedd5; color:#c2410c; }
+    body.theme-mint { background:#f0fdf4; color:#064e3b; }
+    body.theme-mint .card { background:#fff; border:1px solid #bbf7d0; }
+    body.theme-mint .btn-main { background:#059669; color:#fff; box-shadow:0 12px 30px rgba(5,150,105,.35); }
+    body.theme-mint .btn-sub { background:#d1fae5; color:#047857; }
+  </style>
+</head>
+<body class="theme-minimal min-h-screen flex flex-col items-center p-4 pb-10 font-sans">
+  <header class="w-full max-w-md flex items-center justify-between mb-6 pt-2">
+    <div><h1 class="text-lg font-bold leading-tight">Catat Waktu</h1><p class="text-xs opacity-70" id="todayCount">0 catatan hari ini</p></div>
+    <div class="flex gap-1.5 bg-black/5 p-1 rounded-full">
+      <button onclick="setTheme('theme-minimal')" class="w-5 h-5 rounded-full bg-indigo-600 border-2 border-white shadow" title="Minimalis" aria-label="Tema minimalis"></button>
+      <button onclick="setTheme('theme-neon')" class="w-5 h-5 rounded-full bg-cyan-500 border-2 border-zinc-900 shadow" title="Neon Gelap" aria-label="Tema neon"></button>
+      <button onclick="setTheme('theme-warm')" class="w-5 h-5 rounded-full bg-orange-600 border-2 border-white shadow" title="Hangat" aria-label="Tema hangat"></button>
+      <button onclick="setTheme('theme-mint')" class="w-5 h-5 rounded-full bg-emerald-600 border-2 border-white shadow" title="Segar Mint" aria-label="Tema mint"></button>
+    </div>
+  </header>
+  <main class="w-full max-w-md flex flex-col items-center my-4">
+    <div id="liveClock" class="text-4xl font-mono font-bold tracking-wider mb-1">00:00:00</div>
+    <div id="liveDate" class="text-xs opacity-70 mb-8">Memuat tanggal...</div>
+    <button onclick="openModal()" class="btn-main pulse-btn w-48 h-48 rounded-full flex flex-col items-center justify-center transition-all duration-150 focus:outline-none">
+      <span class="text-2xl font-extrabold tracking-wide">CATAT</span><span class="text-xs opacity-85 mt-1">Tekan untuk simpan jam</span>
+    </button>
+  </main>
+  <section class="w-full max-w-md mt-8">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-sm font-bold uppercase tracking-wider opacity-80">Riwayat Kerja</h2>
+      <div class="flex gap-2">
+        <button onclick="exportCSV()" class="btn-sub text-xs font-semibold px-3 py-1.5 rounded-lg">Export CSV</button>
+        <button onclick="clearAll()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-500/10 text-red-500">Hapus</button>
+      </div>
+    </div>
+    <input type="text" id="searchInput" oninput="renderHistory()" placeholder="Cari keterangan..." class="card w-full px-3.5 py-2.5 rounded-xl text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+    <div id="historyList" class="space-y-2.5"></div>
+  </section>
+  <div id="inputModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="card w-full max-w-sm rounded-2xl p-5 shadow-2xl">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="modalTitle" class="font-bold text-base">Tambah Catatan</h3>
+        <span id="capturedTime" class="text-xs font-mono font-semibold px-2 py-1 rounded bg-black/10">--:--:--</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        <button onclick="setQuickNote('Mulai Kerja')" class="btn-sub text-xs px-2.5 py-1 rounded-full">Mulai Kerja</button>
+        <button onclick="setQuickNote('Istirahat')" class="btn-sub text-xs px-2.5 py-1 rounded-full">Istirahat</button>
+        <button onclick="setQuickNote('Meeting')" class="btn-sub text-xs px-2.5 py-1 rounded-full">Meeting</button>
+        <button onclick="setQuickNote('Kirim Laporan')" class="btn-sub text-xs px-2.5 py-1 rounded-full">Kirim Laporan</button>
+        <button onclick="setQuickNote('Selesai')" class="btn-sub text-xs px-2.5 py-1 rounded-full">Selesai</button>
+      </div>
+      <textarea id="noteInput" rows="3" placeholder="Masukkan keterangan aktivitas..." class="w-full p-3 rounded-xl border border-gray-300 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium opacity-75">Batal</button>
+        <button onclick="saveEntry()" class="btn-main px-5 py-2 rounded-xl text-sm font-bold shadow">Simpan</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const STORAGE_KEY = 'catat_waktu_kerja_v1';
+    const THEME_KEY = 'catat_waktu_tema_v1';
+    let entries = [];
+    try { entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!Array.isArray(entries)) entries = []; } catch (_) { entries = []; }
+    let pendingTime = null;
+    let editId = null;
+    const pad = n => String(n).padStart(2, '0');
+    function localDateParts(date) {
+      return { time: date.toLocaleTimeString('id-ID', {hour12:false}), date: date.toLocaleDateString('id-ID', {day:'2-digit',month:'2-digit',year:'numeric'}), isoDate: date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate()) };
+    }
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('id-ID', {hour12:false});
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    }
+    setInterval(updateClock, 1000); updateClock();
+    function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
+    function setTheme(theme) {
+      if (!['theme-minimal','theme-neon','theme-warm','theme-mint'].includes(theme)) return;
+      document.body.className = theme + ' min-h-screen flex flex-col items-center p-4 pb-10 font-sans';
+      localStorage.setItem(THEME_KEY, theme);
+    }
+    const savedTheme = localStorage.getItem(THEME_KEY); if (savedTheme) setTheme(savedTheme);
+    function openModal(id = null) {
+      editId = id;
+      const modal = document.getElementById('inputModal'), noteInput = document.getElementById('noteInput');
+      if (id !== null) {
+        const item = entries.find(e => e.id === id); if (!item) return;
+        document.getElementById('modalTitle').textContent = 'Edit Catatan';
+        document.getElementById('capturedTime').textContent = item.time;
+        noteInput.value = item.note; pendingTime = item;
+      } else {
+        pendingTime = localDateParts(new Date());
+        document.getElementById('modalTitle').textContent = 'Tambah Catatan';
+        document.getElementById('capturedTime').textContent = pendingTime.time; noteInput.value = '';
+      }
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      setTimeout(() => noteInput.focus(), 100);
+    }
+    function closeModal() {
+      const modal = document.getElementById('inputModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex'); editId = null; pendingTime = null;
+    }
+    function setQuickNote(text) { document.getElementById('noteInput').value = text; }
+    function saveEntry() {
+      const note = document.getElementById('noteInput').value.trim();
+      if (!note) { alert('Mohon masukkan keterangan terlebih dahulu.'); return; }
+      if (editId !== null) entries = entries.map(e => e.id === editId ? {...e,note} : e);
+      else entries.unshift({id:Date.now(), ...pendingTime, note});
+      persist(); closeModal(); renderHistory();
+    }
+    function deleteEntry(id) { entries = entries.filter(e => e.id !== id); persist(); renderHistory(); }
+    function clearAll() {
+      if (!entries.length) return;
+      if (confirm('Hapus semua riwayat catatan?')) { entries = []; persist(); renderHistory(); }
+    }
+    function renderHistory() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const todayIso = localDateParts(new Date()).isoDate;
+      document.getElementById('todayCount').textContent = entries.filter(e => e.isoDate === todayIso).length + ' catatan hari ini';
+      const filtered = entries.filter(e => String(e.note).toLowerCase().includes(query) || String(e.date).includes(query) || String(e.time).includes(query));
+      const container = document.getElementById('historyList');
+      if (!filtered.length) { container.innerHTML = '<div class="card rounded-xl p-6 text-center text-sm opacity-60">Belum ada catatan. Tekan tombol CATAT di atas.</div>'; return; }
+      container.innerHTML = filtered.map(item => `
+        <div class="card rounded-xl p-3.5 flex items-start justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1"><span class="font-mono font-bold text-sm">${escapeHtml(item.time)}</span><span class="text-[11px] opacity-60">${escapeHtml(item.date)}</span></div>
+            <p class="text-sm break-words">${escapeHtml(item.note)}</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="openModal(${Number(item.id)})" class="text-xs px-2 py-1 rounded bg-black/5 opacity-80">Edit</button>
+            <button onclick="deleteEntry(${Number(item.id)})" class="text-xs px-2 py-1 rounded bg-red-500/10 text-red-500">Hapus</button>
+          </div>
+        </div>`).join('');
+    }
+    function exportCSV() {
+      if (!entries.length) { alert('Belum ada data untuk diekspor.'); return; }
+      const header = 'Tanggal,Jam,Keterangan\n';
+      const rows = entries.map(e => `"${e.date}","${e.time}","${String(e.note).replace(/"/g,'""')}"`).join('\n');
+      const blob = new Blob(['\uFEFF' + header + rows], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'riwayat-kerja-' + localDateParts(new Date()).isoDate + '.csv';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    renderHistory();
+  </script>
+</body>
+</html>
