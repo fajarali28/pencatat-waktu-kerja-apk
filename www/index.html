@@ -602,7 +602,7 @@
         return;
       }
       container.innerHTML = filtered.map(item =>
-        '<div class="card history-item"><div class="item-content"><div class="item-meta"><span class="item-time>' +
+        '<div class="card history-item"><div class="item-content"><div class="item-meta"><span class="item-time">' +
         escapeHtml(item.time) + '</span><span class="item-date">' + escapeHtml(item.displayDate || item.date) +
         '</span></div><p class="item-note">' + escapeHtml(item.note) + '</p></div><div class="item-actions">' +
         '<button class="btn-icon btn-edit" onclick="openModal(' + Number(item.id) + ')">Edit</button>' +
