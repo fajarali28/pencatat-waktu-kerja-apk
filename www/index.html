@@ -549,7 +549,32 @@
   <script>
     const STORAGE_KEY = 'catat_waktu_kerja_v1';
     const THEME_KEY = 'catat_waktu_tema_v1';
-    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    function safeStorageGet(key, fallback = null) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : value;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    let entries = [];
+    try {
+      const storedEntries = safeStorageGet(STORAGE_KEY, '[]');
+      const parsedEntries = JSON.parse(storedEntries || '[]');
+      entries = Array.isArray(parsedEntries) ? parsedEntries : [];
+    } catch (e) {
+      entries = [];
+    }
     let pendingTime = null;
     let editId = null;
 
@@ -557,7 +582,7 @@
       const h = String(dateObj.getHours()).padStart(2, '0');
       const m = String(dateObj.getMinutes()).padStart(2, '0');
       const s = String(dateObj.getSeconds()).padStart(2, '0');
-      return \`\${h}:\${m}:\${s}\`;
+      return `${h}:${m}:${s}`;
     }
 
     function updateClock() {
@@ -575,9 +600,9 @@
 
     function setTheme(theme) {
       document.body.className = theme;
-      localStorage.setItem(THEME_KEY, theme);
+      safeStorageSet(THEME_KEY, theme);
     }
-    const savedTheme = localStorage.getItem(THEME_KEY);
+    const savedTheme = safeStorageGet(THEME_KEY, null);
     if (savedTheme) setTheme(savedTheme);
 
     function openModal(id = null) {
@@ -640,14 +665,14 @@
           note
         });
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      safeStorageSet(STORAGE_KEY, JSON.stringify(entries));
       closeModal();
       renderHistory();
     }
 
     function deleteEntry(id) {
       entries = entries.filter(e => e.id !== id);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      safeStorageSet(STORAGE_KEY, JSON.stringify(entries));
       renderHistory();
     }
 
@@ -655,7 +680,7 @@
       if (entries.length === 0) return;
       if (confirm('Hapus semua riwayat catatan?')) {
         entries = [];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        safeStorageSet(STORAGE_KEY, JSON.stringify(entries));
         renderHistory();
       }
     }
@@ -664,7 +689,7 @@
       const query = document.getElementById('searchInput').value.toLowerCase();
       const todayIso = new Date().toISOString().slice(0, 10);
       const todayItems = entries.filter(e => e.isoDate === todayIso).length;
-      document.getElementById('todayCount').textContent = \`\${todayItems} catatan hari ini\`;
+      document.getElementById('todayCount').textContent = `${todayItems} catatan hari ini`;
 
       const filtered = entries.filter(e =>
         e.note.toLowerCase().includes(query) ||
@@ -674,25 +699,25 @@
       const container = document.getElementById('historyList');
 
       if (filtered.length === 0) {
-        container.innerHTML = \`<div class="card empty-state">Belum ada catatan. Tekan tombol CATAT di atas.</div>\`;
+        container.innerHTML = `<div class="card empty-state">Belum ada catatan. Tekan tombol CATAT di atas.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(item => \`
+      container.innerHTML = filtered.map(item => `
         <div class="card history-item">
           <div class="item-content">
             <div class="item-meta">
-              <span class="item-time">\${item.time}</span>
-              <span class="item-date">\${item.displayDate || item.date}</span>
+              <span class="item-time">${item.time}</span>
+              <span class="item-date">${item.displayDate || item.date}</span>
             </div>
-            <p class="item-note">\${escapeHtml(item.note)}</p>
+            <p class="item-note">${escapeHtml(item.note)}</p>
           </div>
           <div class="item-actions">
-            <button class="btn-icon btn-edit" onclick="openModal(\${item.id})">Edit</button>
-            <button class="btn-icon btn-danger" onclick="deleteEntry(\${item.id})">Hapus</button>
+            <button class="btn-icon btn-edit" onclick="openModal(${item.id})">Edit</button>
+            <button class="btn-icon btn-danger" onclick="deleteEntry(${item.id})">Hapus</button>
           </div>
         </div>
-      \`).join('');
+      `).join('');
     }
 
     function exportCSV() {
@@ -701,12 +726,12 @@
         return;
       }
       const header = 'Tanggal,Jam,Keterangan\n';
-      const rows = entries.map(e => \`"\${e.date}","\${e.time}","\${e.note.replace(/"/g, '""')}"\`).join('\n');
+      const rows = entries.map(e => `"${e.date}","${e.time}","${e.note.replace(/"/g, '""')}"`).join('\n');
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = \`riwayat-kerja-\${new Date().toISOString().slice(0,10)}.csv\`;
+      a.download = `riwayat-kerja-${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
