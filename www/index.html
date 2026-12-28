@@ -2,95 +2,464 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Catat Waktu Kerja</title>
   <style>
     :root {
-      --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0; --text: #0f172a;
-      --text-muted: #64748b; --primary: #4f46e5; --primary-hover: #4338ca;
-      --primary-text: #ffffff; --primary-shadow: rgba(79, 70, 229, 0.35);
-      --sub-bg: #eef2ff; --sub-text: #4338ca; --danger-bg: rgba(239, 68, 68, 0.12);
-      --danger-text: #ef4444; --input-bg: #ffffff; --input-border: #cbd5e1;
-      --chip-bg: rgba(0, 0, 0, 0.05);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-text: #ffffff;
+      --primary-shadow: rgba(79, 70, 229, 0.32);
+      --lock-bg: #eef2ff;
+      --lock-text: #3730a3;
+      --lock-icon: #4f46e5;
+      --chip-bg: #f1f5f9;
+      --chip-text: #334155;
+      --sub-bg: #eef2ff;
+      --sub-text: #4338ca;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-text: #ef4444;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --cancel-border: #e2e8f0;
     }
+
     body.theme-neon {
-      --bg:#09090b;--surface:#18181b;--border:#27272a;--text:#f4f4f5;--text-muted:#a1a1aa;
-      --primary:#06b6d4;--primary-hover:#22d3ee;--primary-text:#09090b;
-      --primary-shadow:rgba(6,182,212,.45);--sub-bg:#27272a;--sub-text:#22d3ee;
-      --danger-bg:rgba(239,68,68,.18);--danger-text:#f87171;--input-bg:#09090b;
-      --input-border:#3f3f46;--chip-bg:rgba(255,255,255,.08);
+      --bg: #09090b;
+      --surface: #18181b;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --primary: #06b6d4;
+      --primary-hover: #22d3ee;
+      --primary-text: #09090b;
+      --primary-shadow: rgba(6, 182, 212, 0.45);
+      --lock-bg: rgba(6, 182, 212, 0.12);
+      --lock-text: #22d3ee;
+      --lock-icon: #22d3ee;
+      --chip-bg: #27272a;
+      --chip-text: #e4e4e7;
+      --sub-bg: #27272a;
+      --sub-text: #22d3ee;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --danger-text: #f87171;
+      --input-bg: #09090b;
+      --input-border: #3f3f46;
+      --cancel-border: #3f3f46;
     }
+
     body.theme-warm {
-      --bg:#fffbeb;--surface:#fff;--border:#fde68a;--text:#451a03;--text-muted:#92400e;
-      --primary:#ea580c;--primary-hover:#c2410c;--primary-text:#fff;
-      --primary-shadow:rgba(234,88,12,.35);--sub-bg:#ffedd5;--sub-text:#c2410c;
-      --danger-bg:rgba(220,38,38,.12);--danger-text:#dc2626;--input-bg:#fff;
-      --input-border:#fcd34d;--chip-bg:rgba(120,53,15,.06);
+      --bg: #fffbeb;
+      --surface: #ffffff;
+      --border: #fde68a;
+      --text: #451a03;
+      --text-muted: #92400e;
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --primary-text: #ffffff;
+      --primary-shadow: rgba(234, 88, 12, 0.35);
+      --lock-bg: #ffedd5;
+      --lock-text: #9a3412;
+      --lock-icon: #ea580c;
+      --chip-bg: #fef3c7;
+      --chip-text: #78350f;
+      --sub-bg: #ffedd5;
+      --sub-text: #c2410c;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --danger-text: #dc2626;
+      --input-bg: #ffffff;
+      --input-border: #fcd34d;
+      --cancel-border: #fde68a;
     }
+
     body.theme-mint {
-      --bg:#f0fdf4;--surface:#fff;--border:#bbf7d0;--text:#064e3b;--text-muted:#047857;
-      --primary:#059669;--primary-hover:#047857;--primary-text:#fff;
-      --primary-shadow:rgba(5,150,105,.35);--sub-bg:#d1fae5;--sub-text:#047857;
-      --danger-bg:rgba(220,38,38,.12);--danger-text:#dc2626;--input-bg:#fff;
-      --input-border:#6ee7b7;--chip-bg:rgba(6,78,59,.06);
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --border: #bbf7d0;
+      --text: #064e3b;
+      --text-muted: #047857;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-text: #ffffff;
+      --primary-shadow: rgba(5, 150, 105, 0.35);
+      --lock-bg: #d1fae5;
+      --lock-text: #065f46;
+      --lock-icon: #059669;
+      --chip-bg: #ecfdf5;
+      --chip-text: #065f46;
+      --sub-bg: #d1fae5;
+      --sub-text: #047857;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --danger-text: #dc2626;
+      --input-bg: #ffffff;
+      --input-border: #6ee7b7;
+      --cancel-border: #bbf7d0;
     }
-    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background-color:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 16px 40px;transition:background-color .25s ease,color .25s ease}
-    .container{width:100%;max-width:440px}
-    header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 20px}
-    .brand h1{font-size:18px;font-weight:800;letter-spacing:-.02em}
-    .brand p{font-size:12px;color:var(--text-muted);margin-top:2px}
-    .theme-picker{display:flex;gap:6px;background:var(--chip-bg);padding:5px;border-radius:999px;border:1px solid var(--border)}
-    .theme-dot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.15);transition:transform .15s ease}
-    .theme-dot:active{transform:scale(.9)}
-    .dot-minimal{background:#4f46e5}.dot-neon{background:#06b6d4;border-color:#18181b}.dot-warm{background:#ea580c}.dot-mint{background:#059669}
-    main{display:flex;flex-direction:column;align-items:center;padding:14px 0 28px}
-    .live-clock{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:38px;font-weight:800;letter-spacing:.06em;line-height:1.1}
-    .live-date{font-size:13px;color:var(--text-muted);margin-top:6px;margin-bottom:30px}
-    .btn-main-circle{width:196px;height:196px;border-radius:50%;border:none;background-color:var(--primary);color:var(--primary-text);box-shadow:0 14px 36px var(--primary-shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s ease,box-shadow .2s ease,background-color .2s ease}
-    .btn-main-circle:active{transform:scale(.94)}
-    .btn-main-circle .label{font-size:26px;font-weight:800;letter-spacing:.05em}
-    .btn-main-circle .sub{font-size:12px;opacity:.85;margin-top:6px}
-    .history-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-    .history-header h2{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
-    .header-actions{display:flex;gap:8px}
-    .btn-small{border:none;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:opacity .15s ease,transform .1s ease}
-    .btn-small:active{transform:scale(.96)}
-    .btn-sub{background-color:var(--sub-bg);color:var(--sub-text)}
-    .btn-danger{background-color:var(--danger-bg);color:var(--danger-text)}
-    .search-box{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background-color:var(--surface);color:var(--text);font-size:14px;margin-bottom:12px;outline:none}
-    .search-box:focus{border-color:var(--primary)}
-    .history-list{display:flex;flex-direction:column;gap:10px}
-    .card{background-color:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
-    .history-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-    .item-content{flex:1;min-width:0}
-    .item-meta{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-    .item-time{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:14px;font-weight:800}
-    .item-date{font-size:11px;color:var(--text-muted)}
-    .item-note{font-size:14px;line-height:1.4;word-wrap:break-word}
-    .item-actions{display:flex;gap:6px;flex-shrink:0}
-    .btn-icon{border:none;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
-    .btn-edit{background-color:var(--chip-bg);color:var(--text)}
-    .empty-state{text-align:center;padding:28px 16px;font-size:13px;color:var(--text-muted)}
-    .modal-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
-    .modal-backdrop.open{display:flex}
-    .modal-box{width:100%;max-width:380px;background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-    .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-    .modal-header h3{font-size:16px;font-weight:800}
-    .time-badge{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;font-weight:700;background:var(--chip-bg);padding:4px 8px;border-radius:8px}
-    .quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-    .chip{border:none;background-color:var(--sub-bg);color:var(--sub-text);font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer}
-    .note-textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--input-border);background-color:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;resize:vertical;min-height:84px;margin-bottom:16px;outline:none}
-    .note-textarea:focus{border-color:var(--primary)}
-    .modal-footer{display:flex;justify-content:flex-end;gap:8px}
-    .btn-cancel{border:none;background:transparent;color:var(--text-muted);font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;cursor:pointer}
-    .btn-save{border:none;background-color:var(--primary);color:var(--primary-text);font-size:14px;font-weight:700;padding:10px 20px;border-radius:12px;cursor:pointer;box-shadow:0 6px 18px var(--primary-shadow)}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(env(safe-area-inset-top, 28px) + 12px) 16px calc(env(safe-area-inset-bottom, 20px) + 28px);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0 22px;
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .theme-picker {
+      display: flex;
+      gap: 7px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease;
+    }
+
+    .theme-dot:active { transform: scale(0.9); }
+    .dot-minimal { background: #4f46e5; }
+    .dot-neon { background: #06b6d4; border-color: #18181b; }
+    .dot-warm { background: #ea580c; }
+    .dot-mint { background: #059669; }
+
+    /* Main Clock & Button */
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0 30px;
+    }
+
+    .live-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+    }
+
+    .live-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      margin-bottom: 30px;
+    }
+
+    .btn-main-circle {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      box-shadow: 0 14px 36px var(--primary-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .btn-main-circle:active { transform: scale(0.94); }
+    .btn-main-circle .label { font-size: 26px; font-weight: 800; letter-spacing: 0.05em; }
+    .btn-main-circle .sub { font-size: 12px; opacity: 0.88; margin-top: 6px; }
+
+    /* History Section */
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .history-header h2 {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .header-actions { display: flex; gap: 8px; }
+
+    .btn-small {
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sub { background-color: var(--sub-bg); color: var(--sub-text); }
+    .btn-danger { background-color: var(--danger-bg); color: var(--danger-text); }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--primary); }
+
+    .history-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .history-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .item-content { flex: 1; min-width: 0; }
+    .item-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .item-time { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 800; }
+    .item-date { font-size: 11px; color: var(--text-muted); }
+    .item-note { font-size: 14px; line-height: 1.4; word-wrap: break-word; }
+    .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-icon { border: none; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-edit { background-color: var(--chip-bg); color: var(--chip-text); }
+    .empty-state { text-align: center; padding: 28px 16px; font-size: 13px; color: var(--text-muted); }
+
+    /* Modal — Disamakan 100% dengan tampilan Preview putih */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-top h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-top p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .btn-close {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 22px;
+      line-height: 1;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .locked-time-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--lock-bg);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .locked-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .clock-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--lock-icon);
+      flex-shrink: 0;
+    }
+
+    .locked-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lock-text);
+    }
+
+    .locked-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .locked-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--lock-text);
+      letter-spacing: 0.03em;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--input-border);
+      background-color: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .note-input:focus {
+      border-color: var(--primary);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      border: none;
+      background-color: var(--chip-bg);
+      color: var(--chip-text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip:active { opacity: 0.75; }
+
+    .modal-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-cancel {
+      width: 100%;
+      border: 1px solid var(--cancel-border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      width: 100%;
+      border: none;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--primary-shadow);
+    }
   </style>
 </head>
 <body class="theme-minimal">
   <div class="container">
     <header>
-      <div class="brand"><h1>Catat Waktu</h1><p id="todayCount">0 catatan hari ini</p></div>
+      <div class="brand">
+        <h1>Catat Waktu</h1>
+        <p id="todayCount">0 catatan hari ini</p>
+      </div>
       <div class="theme-picker" aria-label="Pilih Tema">
         <button class="theme-dot dot-minimal" onclick="setTheme('theme-minimal')" title="Minimalis Indigo"></button>
         <button class="theme-dot dot-neon" onclick="setTheme('theme-neon')" title="Neon Gelap"></button>
@@ -98,23 +467,70 @@
         <button class="theme-dot dot-mint" onclick="setTheme('theme-mint')" title="Segar Mint"></button>
       </div>
     </header>
+
     <main>
       <div id="liveClock" class="live-clock">00:00:00</div>
       <div id="liveDate" class="live-date">Memuat tanggal...</div>
-      <button class="btn-main-circle" onclick="openModal()"><span class="label">CATAT</span><span class="sub">Tekan untuk simpan jam</span></button>
+      <button class="btn-main-circle" onclick="openModal()">
+        <span class="label">CATAT</span>
+        <span class="sub">Tekan untuk simpan jam</span>
+      </button>
     </main>
+
     <section>
       <div class="history-header">
         <h2>Riwayat Kerja</h2>
-        <div class="header-actions"><button class="btn-small btn-sub" onclick="exportCSV()">Export CSV</button><button class="btn-small btn-danger" onclick="clearAll()">Hapus</button></div>
+        <div class="header-actions">
+          <button class="btn-small btn-sub" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-small btn-danger" onclick="clearAll()">Hapus</button>
+        </div>
       </div>
-      <input type="text" id="searchInput" class="search-box" oninput="renderHistory()" placeholder="Cari keterangan, tanggal, atau jam..." />
+
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        oninput="renderHistory()"
+        placeholder="Cari keterangan, tanggal, atau jam..."
+      />
+
       <div id="historyList" class="history-list"></div>
     </section>
   </div>
+
+  <!-- Modal Catat Aktivitas -->
   <div id="inputModal" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-header"><h3 id="modalTitle">Tambah Catatan</h3><span id="capturedTime" class="time-badge">--:--:--</span></div>
+      <div class="modal-top">
+        <div>
+          <h3 id="modalTitle">Catat Aktivitas</h3>
+          <p id="modalSubtitle">Tambahkan keterangan untuk waktu ini</p>
+        </div>
+        <button class="btn-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="locked-time-card">
+        <div class="locked-left">
+          <svg class="clock-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+          </svg>
+          <div>
+            <div class="locked-label">Waktu Terkunci</div>
+            <div id="capturedDate" class="locked-date">-- --- ----</div>
+          </div>
+        </div>
+        <div id="capturedTime" class="locked-clock">--:--:--</div>
+      </div>
+
+      <label for="noteInput" class="field-label">Keterangan Aktivitas</label>
+      <input
+        type="text"
+        id="noteInput"
+        class="note-input"
+        placeholder="Ketik keterangan aktivitas..."
+      />
+
       <div class="quick-chips">
         <button class="chip" onclick="setQuickNote('Mulai Kerja')">Mulai Kerja</button>
         <button class="chip" onclick="setQuickNote('Istirahat')">Istirahat</button>
@@ -122,10 +538,14 @@
         <button class="chip" onclick="setQuickNote('Kirim Laporan')">Kirim Laporan</button>
         <button class="chip" onclick="setQuickNote('Selesai')">Selesai</button>
       </div>
-      <textarea id="noteInput" class="note-textarea" placeholder="Masukkan keterangan aktivitas..."></textarea>
-      <div class="modal-footer"><button class="btn-cancel" onclick="closeModal()">Batal</button><button class="btn-save" onclick="saveEntry()">Simpan</button></div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">Batal</button>
+        <button class="btn-save" onclick="saveEntry()">Simpan</button>
+      </div>
     </div>
   </div>
+
   <script>
     const STORAGE_KEY = 'catat_waktu_kerja_v1';
     const THEME_KEY = 'catat_waktu_tema_v1';
@@ -133,10 +553,22 @@
     let pendingTime = null;
     let editId = null;
 
+    function formatTimeColon(dateObj) {
+      const h = String(dateObj.getHours()).padStart(2, '0');
+      const m = String(dateObj.getMinutes()).padStart(2, '0');
+      const s = String(dateObj.getSeconds()).padStart(2, '0');
+      return \`\${h}:\${m}:\${s}\`;
+    }
+
     function updateClock() {
       const now = new Date();
-      document.getElementById('liveClock').textContent = now.toLocaleTimeString('id-ID', { hour12: false });
-      document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('liveClock').textContent = formatTimeColon(now);
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
     }
     setInterval(updateClock, 1000);
     updateClock();
@@ -152,24 +584,31 @@
       editId = id;
       const modal = document.getElementById('inputModal');
       const noteInput = document.getElementById('noteInput');
+
       if (id) {
         const item = entries.find(e => e.id === id);
         if (!item) return;
-        document.getElementById('modalTitle').textContent = 'Edit Catatan';
+        document.getElementById('modalTitle').textContent = 'Edit Aktivitas';
+        document.getElementById('modalSubtitle').textContent = 'Perbarui keterangan untuk waktu ini';
         document.getElementById('capturedTime').textContent = item.time;
+        document.getElementById('capturedDate').textContent = item.displayDate || item.date;
         noteInput.value = item.note;
         pendingTime = item;
       } else {
         const now = new Date();
         pendingTime = {
-          time: now.toLocaleTimeString('id-ID', { hour12: false }),
+          time: formatTimeColon(now),
           date: now.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+          displayDate: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
           isoDate: now.toISOString().slice(0, 10)
         };
-        document.getElementById('modalTitle').textContent = 'Tambah Catatan';
+        document.getElementById('modalTitle').textContent = 'Catat Aktivitas';
+        document.getElementById('modalSubtitle').textContent = 'Tambahkan keterangan untuk waktu ini';
         document.getElementById('capturedTime').textContent = pendingTime.time;
+        document.getElementById('capturedDate').textContent = pendingTime.displayDate;
         noteInput.value = '';
       }
+
       modal.classList.add('open');
       setTimeout(() => noteInput.focus(), 100);
     }
@@ -178,15 +617,28 @@
       document.getElementById('inputModal').classList.remove('open');
       editId = null;
     }
-    function setQuickNote(text) { document.getElementById('noteInput').value = text; }
+
+    function setQuickNote(text) {
+      document.getElementById('noteInput').value = text;
+    }
 
     function saveEntry() {
       const note = document.getElementById('noteInput').value.trim();
-      if (!note) { alert('Mohon masukkan keterangan terlebih dahulu.'); return; }
+      if (!note) {
+        alert('Mohon masukkan keterangan terlebih dahulu.');
+        return;
+      }
       if (editId) {
         entries = entries.map(e => e.id === editId ? { ...e, note } : e);
       } else {
-        entries.unshift({ id: Date.now(), time: pendingTime.time, date: pendingTime.date, isoDate: pendingTime.isoDate, note });
+        entries.unshift({
+          id: Date.now(),
+          time: pendingTime.time,
+          date: pendingTime.date,
+          displayDate: pendingTime.displayDate,
+          isoDate: pendingTime.isoDate,
+          note
+        });
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
       closeModal();
@@ -212,43 +664,61 @@
       const query = document.getElementById('searchInput').value.toLowerCase();
       const todayIso = new Date().toISOString().slice(0, 10);
       const todayItems = entries.filter(e => e.isoDate === todayIso).length;
-      document.getElementById('todayCount').textContent = `${todayItems} catatan hari ini`;
-      const filtered = entries.filter(e => e.note.toLowerCase().includes(query) || e.date.includes(query) || e.time.includes(query));
+      document.getElementById('todayCount').textContent = \`\${todayItems} catatan hari ini\`;
+
+      const filtered = entries.filter(e =>
+        e.note.toLowerCase().includes(query) ||
+        e.date.includes(query) ||
+        e.time.includes(query)
+      );
       const container = document.getElementById('historyList');
+
       if (filtered.length === 0) {
-        container.innerHTML = '<div class="card empty-state">Belum ada catatan. Tekan tombol CATAT di atas.</div>';
+        container.innerHTML = \`<div class="card empty-state">Belum ada catatan. Tekan tombol CATAT di atas.</div>\`;
         return;
       }
-      container.innerHTML = filtered.map(item => `
+
+      container.innerHTML = filtered.map(item => \`
         <div class="card history-item">
           <div class="item-content">
-            <div class="item-meta"><span class="item-time">${escapeHtml(item.time)}</span><span class="item-date">${escapeHtml(item.date)}</span></div>
-            <p class="item-note">${escapeHtml(item.note)}</p>
+            <div class="item-meta">
+              <span class="item-time">\${item.time}</span>
+              <span class="item-date">\${item.displayDate || item.date}</span>
+            </div>
+            <p class="item-note">\${escapeHtml(item.note)}</p>
           </div>
           <div class="item-actions">
-            <button class="btn-icon btn-edit" onclick="openModal(${Number(item.id)})">Edit</button>
-            <button class="btn-icon btn-danger" onclick="deleteEntry(${Number(item.id)})">Hapus</button>
+            <button class="btn-icon btn-edit" onclick="openModal(\${item.id})">Edit</button>
+            <button class="btn-icon btn-danger" onclick="deleteEntry(\${item.id})">Hapus</button>
           </div>
         </div>
-      `).join('');
+      \`).join('');
     }
 
     function exportCSV() {
-      if (entries.length === 0) { alert('Belum ada data untuk diekspor.'); return; }
+      if (entries.length === 0) {
+        alert('Belum ada data untuk diekspor.');
+        return;
+      }
       const header = 'Tanggal,Jam,Keterangan\n';
-      const rows = entries.map(e => `"${e.date}","${e.time}","${e.note.replace(/"/g, '""')}"`).join('\n');
+      const rows = entries.map(e => \`"\${e.date}","\${e.time}","\${e.note.replace(/"/g, '""')}"\`).join('\n');
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `riwayat-kerja-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = \`riwayat-kerja-\${new Date().toISOString().slice(0,10)}.csv\`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
+
     renderHistory();
   </script>
 </body>
