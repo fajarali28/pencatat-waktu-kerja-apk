@@ -6,100 +6,30 @@
   <title>Catat Waktu Kerja</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-text: #ffffff;
-      --primary-shadow: rgba(79, 70, 229, 0.32);
-      --lock-bg: #eef2ff;
-      --lock-text: #3730a3;
-      --lock-icon: #4f46e5;
-      --chip-bg: #f1f5f9;
-      --chip-text: #334155;
-      --sub-bg: #eef2ff;
-      --sub-text: #4338ca;
-      --danger-bg: rgba(239, 68, 68, 0.12);
-      --danger-text: #ef4444;
-      --input-bg: #ffffff;
-      --input-border: #cbd5e1;
-      --cancel-border: #e2e8f0;
+      --bg: #fffbeb; --surface: #ffffff; --border: #fde68a; --text: #451a03;
+      --text-muted: #92400e; --primary: #ea580c; --primary-hover: #c2410c;
+      --primary-text: #ffffff; --primary-shadow: rgba(234, 88, 12, 0.35);
+      --lock-bg: #ffedd5; --lock-text: #9a3412; --lock-icon: #ea580c;
+      --chip-bg: #fef3c7; --chip-text: #78350f; --sub-bg: #ffedd5;
+      --sub-text: #c2410c; --danger-bg: rgba(220, 38, 38, 0.12);
+      --danger-text: #dc2626; --input-bg: #ffffff; --input-border: #fcd34d;
+      --cancel-border: #fde68a; --toggle-bg: #fde68a; --toggle-knob: #ea580c;
+      --toast-bg: #451a03; --toast-text: #fffbeb;
+    }
+    body.dark-mode {
+      --bg: #09090b; --surface: #18181b; --border: #27272a; --text: #f4f4f5;
+      --text-muted: #a1a1aa; --primary: #06b6d4; --primary-hover: #22d3ee;
+      --primary-text: #09090b; --primary-shadow: rgba(6, 182, 212, 0.45);
+      --lock-bg: rgba(6, 182, 212, 0.12); --lock-text: #22d3ee;
+      --lock-icon: #22d3ee; --chip-bg: #27272a; --chip-text: #e4e4e7;
+      --sub-bg: #27272a; --sub-text: #22d3ee;
+      --danger-bg: rgba(239, 68, 68, 0.18); --danger-text: #f87171;
+      --input-bg: #09090b; --input-border: #3f3f46; --cancel-border: #3f3f46;
+      --toggle-bg: #27272a; --toggle-knob: #06b6d4;
+      --toast-bg: #f4f4f5; --toast-text: #09090b;
     }
 
-    body.theme-neon {
-      --bg: #09090b;
-      --surface: #18181b;
-      --border: #27272a;
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --primary: #06b6d4;
-      --primary-hover: #22d3ee;
-      --primary-text: #09090b;
-      --primary-shadow: rgba(6, 182, 212, 0.45);
-      --lock-bg: rgba(6, 182, 212, 0.12);
-      --lock-text: #22d3ee;
-      --lock-icon: #22d3ee;
-      --chip-bg: #27272a;
-      --chip-text: #e4e4e7;
-      --sub-bg: #27272a;
-      --sub-text: #22d3ee;
-      --danger-bg: rgba(239, 68, 68, 0.18);
-      --danger-text: #f87171;
-      --input-bg: #09090b;
-      --input-border: #3f3f46;
-      --cancel-border: #3f3f46;
-    }
-
-    body.theme-warm {
-      --bg: #fffbeb;
-      --surface: #ffffff;
-      --border: #fde68a;
-      --text: #451a03;
-      --text-muted: #92400e;
-      --primary: #ea580c;
-      --primary-hover: #c2410c;
-      --primary-text: #ffffff;
-      --primary-shadow: rgba(234, 88, 12, 0.35);
-      --lock-bg: #ffedd5;
-      --lock-text: #9a3412;
-      --lock-icon: #ea580c;
-      --chip-bg: #fef3c7;
-      --chip-text: #78350f;
-      --sub-bg: #ffedd5;
-      --sub-text: #c2410c;
-      --danger-bg: rgba(220, 38, 38, 0.12);
-      --danger-text: #dc2626;
-      --input-bg: #ffffff;
-      --input-border: #fcd34d;
-      --cancel-border: #fde68a;
-    }
-
-    body.theme-mint {
-      --bg: #f0fdf4;
-      --surface: #ffffff;
-      --border: #bbf7d0;
-      --text: #064e3b;
-      --text-muted: #047857;
-      --primary: #059669;
-      --primary-hover: #047857;
-      --primary-text: #ffffff;
-      --primary-shadow: rgba(5, 150, 105, 0.35);
-      --lock-bg: #d1fae5;
-      --lock-text: #065f46;
-      --lock-icon: #059669;
-      --chip-bg: #ecfdf5;
-      --chip-text: #065f46;
-      --sub-bg: #d1fae5;
-      --sub-text: #047857;
-      --danger-bg: rgba(220, 38, 38, 0.12);
-      --danger-text: #dc2626;
-      --input-bg: #ffffff;
-      --input-border: #6ee7b7;
-      --cancel-border: #bbf7d0;
-    }
+    
 
     * {
       box-sizing: border-box;
@@ -116,7 +46,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: calc(env(safe-area-inset-top, 28px) + 12px) 16px calc(env(safe-area-inset-bottom, 20px) + 28px);
+      padding: calc(env(safe-area-inset-top, 28px) + 12px) 16px calc(env(safe-area-inset-bottom, 20px) + 32px);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -145,31 +75,14 @@
       margin-top: 2px;
     }
 
-    .theme-picker {
-      display: flex;
-      gap: 7px;
-      background: var(--surface);
-      padding: 5px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
+    /* Slide Toggle Light / Dark Mode */
+    .theme-switch { position: relative; display: inline-flex; align-items: center; width: 62px; height: 32px; background-color: var(--toggle-bg); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; padding: 3px; transition: background-color 0.25s ease, border-color 0.25s ease; }
+    .theme-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .switch-icons { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; pointer-events: none; font-size: 13px; }
+    .switch-knob { width: 24px; height: 24px; border-radius: 50%; background-color: var(--toggle-knob); box-shadow: 0 2px 6px rgba(0,0,0,0.2); transform: translateX(0); transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), background-color 0.25s ease; z-index: 2; }
+    .theme-switch input:checked ~ .switch-knob { transform: translateX(30px); }
 
-    .theme-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      cursor: pointer;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
-      transition: transform 0.15s ease;
-    }
-
-    .theme-dot:active { transform: scale(0.9); }
-    .dot-minimal { background: #4f46e5; }
-    .dot-neon { background: #06b6d4; border-color: #18181b; }
-    .dot-warm { background: #ea580c; }
-    .dot-mint { background: #059669; }
+    
 
     /* Main Clock & Button */
     main {
@@ -220,6 +133,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
     .history-header h2 {
@@ -232,14 +146,9 @@
 
     .header-actions { display: flex; gap: 8px; }
 
-    .btn-small {
-      border: none;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-small { border: none; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-small:active { transform: scale(0.96); }
+    
 
     .btn-sub { background-color: var(--sub-bg); color: var(--sub-text); }
     .btn-danger { background-color: var(--danger-bg); color: var(--danger-text); }
@@ -460,12 +369,11 @@
         <h1>Catat Waktu</h1>
         <p id="todayCount">0 catatan hari ini</p>
       </div>
-      <div class="theme-picker" aria-label="Pilih Tema">
-        <button class="theme-dot dot-minimal" onclick="setTheme('theme-minimal')" title="Minimalis Indigo"></button>
-        <button class="theme-dot dot-neon" onclick="setTheme('theme-neon')" title="Neon Gelap"></button>
-        <button class="theme-dot dot-warm" onclick="setTheme('theme-warm')" title="Hangat"></button>
-        <button class="theme-dot dot-mint" onclick="setTheme('theme-mint')" title="Segar Mint"></button>
-      </div>
+      <label class="theme-switch" aria-label="Ubah Light atau Dark Mode">
+        <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)" />
+        <span class="switch-icons"><span>&#9728;&#65039;</span><span>&#127769;</span></span>
+        <span class="switch-knob"></span>
+      </label>
     </header>
 
     <main>
@@ -481,7 +389,7 @@
       <div class="history-header">
         <h2>Riwayat Kerja</h2>
         <div class="header-actions">
-          <button class="btn-small btn-sub" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-small btn-sub" onclick="openExportModal()">Export Report</button>
           <button class="btn-small btn-danger" onclick="clearAll()">Hapus</button>
         </div>
       </div>
@@ -546,72 +454,77 @@
     </div>
   </div>
 
+  <!-- Modal Export Report -->
+  <div id="exportModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div><h3>Export Report</h3><p>Pilih format laporan riwayat kerja</p></div>
+        <button class="btn-close" onclick="closeExportModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="export-list">
+        <button class="export-option" onclick="exportWhatsApp()"><div class="export-badge badge-wa">&#128172;</div><div><div class="export-title">Kirim ke WhatsApp</div><div class="export-desc">Format rapi langsung siap kirim ke chat WA</div></div></button>
+        <button class="export-option" onclick="exportPDF()"><div class="export-badge badge-pdf">&#128196;</div><div><div class="export-title">File PDF</div><div class="export-desc">Buka tampilan cetak / simpan sebagai PDF</div></div></button>
+        <button class="export-option" onclick="exportExcelCSV()"><div class="export-badge badge-excel">&#128202;</div><div><div class="export-title">File Excel (CSV)</div><div class="export-desc">Format tabel siap buka di Excel / Google Sheets</div></div></button>
+        <button class="export-option" onclick="exportPlainText()"><div class="export-badge badge-text">&#128203;</div><div><div class="export-title">Teks Biasa</div><div class="export-desc">Salin semua riwayat sebagai teks ke clipboard</div></div></button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast">Berhasil</div>
+
   <script>
-    const STORAGE_KEY = 'catat_waktu_kerja_v1';
-    const THEME_KEY = 'catat_waktu_tema_v1';
-    function safeStorageGet(key, fallback = null) {
-      try {
-        const value = localStorage.getItem(key);
-        return value === null ? fallback : value;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    function safeStorageSet(key, value) {
-      try {
-        localStorage.setItem(key, value);
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
+    const STORAGE_KEY = 'catat_waktu_kerja_v2';
+    const THEME_KEY = 'catat_waktu_darkmode_v1';
     let entries = [];
-    try {
-      const storedEntries = safeStorageGet(STORAGE_KEY, '[]');
-      const parsedEntries = JSON.parse(storedEntries || '[]');
-      entries = Array.isArray(parsedEntries) ? parsedEntries : [];
-    } catch (e) {
-      entries = [];
-    }
     let pendingTime = null;
     let editId = null;
+    let toastTimer = null;
 
+    function safeGet(key, fallback) {
+      try { const val = localStorage.getItem(key); return val !== null ? val : fallback; }
+      catch (e) { return fallback; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+    function loadEntries() {
+      try {
+        const parsed = JSON.parse(safeGet(STORAGE_KEY, '[]'));
+        entries = Array.isArray(parsed) ? parsed : [];
+      } catch (e) { entries = []; }
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
     function formatTimeColon(dateObj) {
       const h = String(dateObj.getHours()).padStart(2, '0');
       const m = String(dateObj.getMinutes()).padStart(2, '0');
       const s = String(dateObj.getSeconds()).padStart(2, '0');
-      return `${h}:${m}:${s}`;
+      return h + ':' + m + ':' + s;
     }
-
     function updateClock() {
       const now = new Date();
       document.getElementById('liveClock').textContent = formatTimeColon(now);
-      document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
     }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function setTheme(theme) {
-      document.body.className = theme;
-      safeStorageSet(THEME_KEY, theme);
+    function toggleTheme(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      safeSet(THEME_KEY, isDark ? 'dark' : 'light');
     }
-    const savedTheme = safeStorageGet(THEME_KEY, null);
-    if (savedTheme) setTheme(savedTheme);
-
-    function openModal(id = null) {
-      editId = id;
+    function initTheme() {
+      const isDark = safeGet(THEME_KEY, 'light') === 'dark';
+      document.getElementById('themeToggle').checked = isDark;
+      document.body.classList.toggle('dark-mode', isDark);
+    }
+    function openModal(id) {
+      editId = id || null;
       const modal = document.getElementById('inputModal');
       const noteInput = document.getElementById('noteInput');
-
-      if (id) {
-        const item = entries.find(e => e.id === id);
+      if (editId) {
+        const item = entries.find(e => e.id === editId);
         if (!item) return;
         document.getElementById('modalTitle').textContent = 'Edit Aktivitas';
         document.getElementById('modalSubtitle').textContent = 'Perbarui keterangan untuk waktu ini';
@@ -623,9 +536,9 @@
         const now = new Date();
         pendingTime = {
           time: formatTimeColon(now),
-          date: now.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' }),
-          displayDate: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
-          isoDate: now.toISOString().slice(0, 10)
+          date: now.toLocaleDateString('id-ID', {day:'2-digit',month:'2-digit',year:'numeric'}),
+          displayDate: now.toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'}),
+          isoDate: now.toISOString().slice(0,10)
         };
         document.getElementById('modalTitle').textContent = 'Catat Aktivitas';
         document.getElementById('modalSubtitle').textContent = 'Tambahkan keterangan untuk waktu ini';
@@ -633,117 +546,122 @@
         document.getElementById('capturedDate').textContent = pendingTime.displayDate;
         noteInput.value = '';
       }
-
       modal.classList.add('open');
       setTimeout(() => noteInput.focus(), 100);
     }
-
     function closeModal() {
       document.getElementById('inputModal').classList.remove('open');
       editId = null;
     }
-
-    function setQuickNote(text) {
-      document.getElementById('noteInput').value = text;
-    }
-
+    function setQuickNote(text) { document.getElementById('noteInput').value = text; }
     function saveEntry() {
       const note = document.getElementById('noteInput').value.trim();
-      if (!note) {
-        alert('Mohon masukkan keterangan terlebih dahulu.');
-        return;
-      }
+      if (!note) { showToast('Mohon masukkan keterangan dulu'); return; }
       if (editId) {
-        entries = entries.map(e => e.id === editId ? { ...e, note } : e);
+        entries = entries.map(e => e.id === editId ? {...e, note} : e);
+        showToast('Catatan diperbarui');
       } else {
-        entries.unshift({
-          id: Date.now(),
-          time: pendingTime.time,
-          date: pendingTime.date,
-          displayDate: pendingTime.displayDate,
-          isoDate: pendingTime.isoDate,
-          note
-        });
+        entries.unshift({id:Date.now(),time:pendingTime.time,date:pendingTime.date,displayDate:pendingTime.displayDate,isoDate:pendingTime.isoDate,note});
+        showToast('Aktivitas tersimpan');
       }
-      safeStorageSet(STORAGE_KEY, JSON.stringify(entries));
+      safeSet(STORAGE_KEY, JSON.stringify(entries));
       closeModal();
       renderHistory();
     }
-
     function deleteEntry(id) {
       entries = entries.filter(e => e.id !== id);
-      safeStorageSet(STORAGE_KEY, JSON.stringify(entries));
+      safeSet(STORAGE_KEY, JSON.stringify(entries));
       renderHistory();
+      showToast('Catatan dihapus');
     }
-
     function clearAll() {
       if (entries.length === 0) return;
       if (confirm('Hapus semua riwayat catatan?')) {
         entries = [];
-        safeStorageSet(STORAGE_KEY, JSON.stringify(entries));
+        safeSet(STORAGE_KEY, JSON.stringify(entries));
         renderHistory();
+        showToast('Semua riwayat dihapus');
       }
     }
-
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
     function renderHistory() {
       const query = document.getElementById('searchInput').value.toLowerCase();
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = new Date().toISOString().slice(0,10);
       const todayItems = entries.filter(e => e.isoDate === todayIso).length;
-      document.getElementById('todayCount').textContent = `${todayItems} catatan hari ini`;
-
+      document.getElementById('todayCount').textContent = todayItems + ' catatan hari ini';
       const filtered = entries.filter(e =>
-        e.note.toLowerCase().includes(query) ||
-        e.date.includes(query) ||
-        e.time.includes(query)
+        String(e.note || '').toLowerCase().includes(query) ||
+        String(e.date || '').includes(query) ||
+        String(e.time || '').includes(query)
       );
       const container = document.getElementById('historyList');
-
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="card empty-state">Belum ada catatan. Tekan tombol CATAT di atas.</div>`;
+        container.innerHTML = '<div class="card empty-state">Belum ada catatan. Tekan tombol CATAT di atas.</div>';
         return;
       }
-
-      container.innerHTML = filtered.map(item => `
-        <div class="card history-item">
-          <div class="item-content">
-            <div class="item-meta">
-              <span class="item-time">${item.time}</span>
-              <span class="item-date">${item.displayDate || item.date}</span>
-            </div>
-            <p class="item-note">${escapeHtml(item.note)}</p>
-          </div>
-          <div class="item-actions">
-            <button class="btn-icon btn-edit" onclick="openModal(${item.id})">Edit</button>
-            <button class="btn-icon btn-danger" onclick="deleteEntry(${item.id})">Hapus</button>
-          </div>
-        </div>
-      `).join('');
+      container.innerHTML = filtered.map(item =>
+        '<div class="card history-item"><div class="item-content"><div class="item-meta"><span class="item-time>' +
+        escapeHtml(item.time) + '</span><span class="item-date">' + escapeHtml(item.displayDate || item.date) +
+        '</span></div><p class="item-note">' + escapeHtml(item.note) + '</p></div><div class="item-actions">' +
+        '<button class="btn-icon btn-edit" onclick="openModal(' + Number(item.id) + ')">Edit</button>' +
+        '<button class="btn-icon btn-danger" onclick="deleteEntry(' + Number(item.id) + ')">Hapus</button></div></div>'
+      ).join('');
+    }
+    function openExportModal() {
+      if (entries.length === 0) { showToast('Belum ada data untuk diekspor'); return; }
+      document.getElementById('exportModal').classList.add('open');
+    }
+    function closeExportModal() { document.getElementById('exportModal').classList.remove('open'); }
+    function buildPlainText() {
+      const lines = entries.map((e,i) => (i+1) + '. [' + (e.displayDate || e.date) + ' - ' + e.time + '] ' + e.note);
+      return 'Laporan Catat Waktu Kerja\n--------------------------\n' + lines.join('\n');
+    }
+    function buildCSV() {
+      const rows = entries.map(e => '"' + String(e.date || '').replace(/"/g,'""') + '","' +
+        String(e.time || '').replace(/"/g,'""') + '","' + String(e.note || '').replace(/"/g,'""') + '"');
+      return 'Tanggal,Jam,Keterangan\n' + rows.join('\n');
+    }
+    function copyTextFallback(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => legacyCopy(text, successMsg));
+      } else { legacyCopy(text, successMsg); }
+    }
+    function legacyCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); }
+      catch (e) { showToast('Gagal menyalin teks'); }
+      document.body.removeChild(ta);
+    }
+    function exportWhatsApp() {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(buildPlainText());
+      closeExportModal();
+      window.open(url, '_blank');
+    }
+    function exportPDF() {
+      closeExportModal();
+      setTimeout(() => { if (window.print) window.print(); else showToast('Cetak PDF tidak didukung di perangkat ini'); }, 200);
+    }
+    function exportExcelCSV() {
+      const csv = buildCSV();
+      closeExportModal();
+      if (navigator.share) {
+        navigator.share({title:'Laporan Kerja (CSV)',text:csv}).catch(() => copyTextFallback(csv,'Data Excel/CSV disalin ke clipboard'));
+      } else { copyTextFallback(csv,'Data Excel/CSV disalin ke clipboard'); }
+    }
+    function exportPlainText() {
+      const text = buildPlainText();
+      closeExportModal();
+      copyTextFallback(text, 'Teks laporan disalin ke clipboard');
     }
 
-    function exportCSV() {
-      if (entries.length === 0) {
-        alert('Belum ada data untuk diekspor.');
-        return;
-      }
-      const header = 'Tanggal,Jam,Keterangan\n';
-      const rows = entries.map(e => `"${e.date}","${e.time}","${e.note.replace(/"/g, '""')}"`).join('\n');
-      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `riwayat-kerja-${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
+    loadEntries();
+    initTheme();
+    updateClock();
+    setInterval(updateClock, 1000);
     renderHistory();
   </script>
 </body>
